@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Cliente</title>
+    <style>
+        /* Reset básico e fonte */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5; /* Cor de fundo cinza claro para a página */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Ocupa a altura total da tela */
+            margin: 0;
+        }
+
+        /* O "cartão" que contém o formulário */
+        .container {
+            background-color: #ffffff;
+            padding: 2rem; /* Espaçamento interno */
+            border-radius: 12px; /* Cantos arredondados */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave */
+            width: 100%;
+            max-width: 450px; /* Largura máxima para não ficar muito esticado */
+            text-align: center; /* Centraliza os textos dentro do container */
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Estilo para o bloco de erro */
+        .error-alert {
+            background-color: #fdecea;
+            color: #d93025;
+            border: 1px solid #f5c6cb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        /* Estilo do formulário */
+        form {
+            display: flex;
+            flex-direction: column;
+            text-align: left; /* Alinha os labels e inputs à esquerda */
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* Estilo dos campos de entrada (inputs e select) */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            padding: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            width: 100%; /* Ocupa a largura total disponível */
+            box-sizing: border-box; /* Garante que o padding não aumente a largura */
+            transition: border-color 0.3s;
+        }
+
+        /* Efeito ao clicar no campo */
+        input:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        /* Estilo do botão */
+        button {
+            padding: 12px;
+            background-color: #007bff; /* Cor azul moderna */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3; /* Azul um pouco mais escuro ao passar o mouse */
+        }
+
+        /* Estilo do link de voltar */
+        .link-voltar {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link-voltar:hover {
+            color: #333;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Registar Novo Cliente</h1>
+
+    <div th:if="${msgError}" class="error-alert">
+        <span th:text="${msgError}"></span>
+    </div>
+
+    <form th:action="@{/web/users/clientes/criar}" method="post">
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" th:value="${nome}" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" th:value="${email}" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="password2">Repita a password</label>
+        <input type="password" id="password2" name="password2" required>
+
+        <label for="tipoSubscricao">Tipo de Subscrição:</label>
+        <select id="tipoSubscricao" name="tipoSubscricao" required>
+            <option value="OCASIONAL" th:selected="${tipoSubscricao == 'OCASIONAL'}">Ocasional</option>
+            <option value="ANUAL" th:selected="${tipoSubscricao == 'ANUAL'}">Anual</option>
+        </select>
+
+        <button type="submit">Criar Cliente</button>
+    </form>
+
+    <a th:href="@{/}" class="link-voltar">Voltar ao início</a>
+</div>
+
+</body>
+</html>

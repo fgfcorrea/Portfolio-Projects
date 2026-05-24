@@ -1,0 +1,176 @@
+name: Streamlined CI/CD Pipeline - Deployment Only
+
+on:
+  push:
+    branches: 
+      - main
+      - feature/server # Allow any feature branches under this prefix
+      - feature/teste-deploy-vm  # Add your test branch
+  pull_request:
+    branches: 
+      - main
+
+env:
+  PROJECT_ID: asymmetric-rite-454214-n4
+  IMAGE_NAME: techcycle-api
+  ZONE: europe-west1-d
+  TEST_ZONE: europe-west1-b
+  TEST_INSTANCE: teste-deploy-vm
+
+jobs:
+  # Test deployment - runs on both main and feature branch
+  test-deployment:
+    runs-on: ubuntu-latest
+    # Deploy to test VM for both main branch and feature branch
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/teste-deploy-vm' || github.ref == 'refs/heads/feature/server') && github.event_name == 'push'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set branch name
+      run: |
+        BRANCH_NAME=${GITHUB_REF#refs/heads/}
+        echo "BRANCH_NAME=${BRANCH_NAME}" >> $GITHUB_ENV
+        echo "Deploying from branch: ${BRANCH_NAME}"
+
+    - name: Authenticate to Google Cloud
+      uses: google-github-actions/auth@v2
+      with:
+        credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+    - name: Set up Google Cloud SDK
+      uses: google-github-actions/setup-gcloud@v2
+      with:
+        project_id: ${{ env.PROJECT_ID }}
+
+    - name: Configure Docker for GCP
+      run: gcloud auth configure-docker
+
+    - name: Build application
+      run: |
+        chmod +x scripts/build.sh
+        ./scripts/build.sh
+
+    - name: Build Docker image for testing
+      run: |
+        # Use branch name in tag for feature branches
+        if [ "${{ env.BRANCH_NAME }}" = "main" ]; then
+          TAG_SUFFIX="test"
+        else
+          TAG_SUFFIX="test-feature"
+        fi
+        
+        docker build -t gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:${TAG_SUFFIX}-${{ github.sha }} .
+        docker build -t gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:${TAG_SUFFIX}-latest .
+        
+        echo "TEST_IMAGE_TAG=${TAG_SUFFIX}" >> $GITHUB_ENV
+
+    - name: Push test Docker images
+      run: |
+        docker push gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:${{ env.TEST_IMAGE_TAG }}-${{ github.sha }}
+        docker push gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:${{ env.TEST_IMAGE_TAG }}-latest
+
+
+    - name: Configure VM permissions
+      run: |
+        # Ensure VM has Container Registry access
+        gcloud compute instances add-access-config ${{ env.TEST_INSTANCE }} \
+          --zone=${{ env.TEST_ZONE }} \
+          --access-config-name="External NAT" || true
+        
+        # Give VM access to Container Registry
+        gcloud projects add-iam-policy-binding ${{ env.PROJECT_ID }} \
+          --member="serviceAccount:$(gcloud compute instances describe ${{ env.TEST_INSTANCE }} --zone=${{ env.TEST_ZONE }} --format='get(serviceAccounts[0].email)')" \
+          --role="roles/storage.objectViewer" || true
+
+    - name: Deploy to test VM
+      run: |
+        chmod +x scripts/deploy-to-test.sh
+        ./scripts/deploy-to-test.sh
+      env:
+        MONGODB_URI_PROD: ${{ secrets.MONGODB_URI_TEST }}
+        JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+        PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+        RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        TEST_IMAGE_TAG: ${{ env.TEST_IMAGE_TAG }}
+        BRANCH_NAME: ${{ env.BRANCH_NAME }}
+
+    - name: Run deployment verification tests
+      run: |
+        chmod +x scripts/verify-test-deployment.sh
+        ./scripts/verify-test-deployment.sh
+      env:
+        BRANCH_NAME: ${{ env.BRANCH_NAME }}
+
+    - name: Comment on deployment status (for feature branch)
+      if: github.ref == 'refs/heads/feature/teste-deploy-vm'
+      run: |
+        echo "🧪 **Feature Branch Test Deployment Successful!**"
+        echo "Branch: \`${{ env.BRANCH_NAME }}\`"
+        echo "🌐 Test application: http://35.205.57.34:4002"
+        echo "🏥 Health check: http://35.205.57.34:4002/api/health"
+        echo "📊 Container: techcycle-api-test-feature"
+  # Production deployment - ONLY runs on main branch
+  production-deployment:
+    needs: test-deployment
+    runs-on: ubuntu-latest
+    # Only deploy to production from main branch
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Authenticate to Google Cloud
+      uses: google-github-actions/auth@v2
+      with:
+        credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+    - name: Set up Google Cloud SDK
+      uses: google-github-actions/setup-gcloud@v2
+      with:
+        project_id: ${{ env.PROJECT_ID }}
+
+    - name: Configure Docker for GCP
+      run: gcloud auth configure-docker
+
+    - name: Tag images for production
+      run: |
+        docker pull gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:test-latest
+        docker tag gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:test-latest gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+        docker tag gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:test-latest gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:latest
+
+    - name: Push production Docker images
+      run: |
+        docker push gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+        docker push gcr.io/${{ env.PROJECT_ID }}/${{ env.IMAGE_NAME }}:latest
+
+    - name: Deploy to production
+      run: |
+        chmod +x scripts/deployment.sh
+        ./scripts/deployment.sh
+      env:
+        MONGODB_URI_PROD: ${{ secrets.MONGODB_URI_TEST }}
+        JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+        PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+        RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+
+    - name: Run health checks
+      run: |
+        chmod +x scripts/health-check.sh
+        ./scripts/health-check.sh
+
+    - name: Rollback on failure
+      if: failure()
+      run: |
+        chmod +x scripts/rollback-script.sh
+        ./scripts/rollback-script.sh
+
+    - name: Notify deployment success
+      run: |
+        echo "✅ Production deployment successful!"
+        echo "🌐 Application available at: http://35.205.57.34:4000"
+        echo "🏥 Health check: http://35.205.57.34:4000/api/health"

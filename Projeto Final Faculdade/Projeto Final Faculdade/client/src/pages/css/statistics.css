@@ -1,0 +1,111 @@
+.statistics-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.statistics-container h1 {
+  color: #333;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.statistics-tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+  background-color: #f9f9f9;
+}
+
+.tab-button.active {
+  color: #d33b33;
+  border-bottom: 3px solid #d33b33;
+  font-weight: bold;
+}
+
+.statistics-content {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.stats-panel {
+  margin-bottom: 30px;
+}
+
+.stats-panel h2 {
+  color: #444;
+  margin-bottom: 20px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.chart-container {
+  margin-bottom: 30px;
+  height: 400px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.statistics-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.statistics-table th, 
+.statistics-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.statistics-table th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+  color: #333;
+}
+
+.statistics-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.error-message {
+  color: #d33b33;
+  text-align: center;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .statistics-tabs {
+    flex-direction: column;
+  }
+  
+  .tab-button {
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .tab-button.active {
+    border-bottom: 1px solid #eee;
+    border-left: 3px solid #d33b33;
+  }
+}

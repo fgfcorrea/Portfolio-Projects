@@ -1,0 +1,60 @@
+/* Fundo da Janela (Gradiente) */
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom right, #f5f7fa, #c3cfe2);
+}
+
+/* O Cartão Branco */
+.hero-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 25, 0, 0, 10);
+}
+
+/* Ícone Emoji */
+.logo-icon {
+    -fx-font-size: 60px;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Título H1 */
+.title-label {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Slogan */
+.tagline-label {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 16px;
+    -fx-text-fill: #7f8c8d;
+    -fx-padding: 0 0 20 0;
+}
+
+/* Estilo Base dos Botões */
+.btn {
+    -fx-background-radius: 50px; /* Botões arredondados */
+    -fx-padding: 12px 20px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* Botão Login (Azul) */
+.btn-login {
+    -fx-background-color: #007bff;
+}
+.btn-login:hover {
+    -fx-background-color: #0056b3;
+}
+
+/* Botão Registar (Verde) */
+.btn-register {
+    -fx-background-color: #28a745;
+}
+.btn-register:hover {
+    -fx-background-color: #218838;
+}

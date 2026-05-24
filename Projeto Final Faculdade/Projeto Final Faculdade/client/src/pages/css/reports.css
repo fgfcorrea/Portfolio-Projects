@@ -1,0 +1,79 @@
+.reports-list {
+  margin-top: 20px;
+}
+
+.report-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  padding: 20px;
+  transition: transform 0.2s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.report-header {
+  border-bottom: 1px solid #eee;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+
+.report-header h4 {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.report-date {
+  color: #777;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.report-content {
+  color: #444;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.date-filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.filter-button {
+  background-color: #d33b33;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 15px;
+  transition: background-color 0.3s;
+}
+
+.filter-button:hover {
+  background-color: #c62828;
+}
+
+.reset-button {
+  background-color: #777;
+  margin-left: 10px;
+}
+
+.reset-button:hover {
+  background-color: #555;
+}

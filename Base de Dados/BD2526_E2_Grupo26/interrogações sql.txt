@@ -1,0 +1,78 @@
+-- 1. Listar todos os utentes com as suas próximas consultas
+SELECT u.nome_completo, u.telefone, c.data_hora, f.nome_completo as medico
+FROM UTENTE u
+LEFT JOIN CONSULTA c ON u.utente_id = c.utente_id
+LEFT JOIN FUNCIONARIO f ON c.medico_id = f.funcionario_id
+WHERE c.data_hora > CURRENT_DATE
+ORDER BY c.data_hora;
+
+-- 2. Contar número de consultas por médico este mês
+SELECT f.nome_completo, COUNT(c.consulta_id) as num_consultas
+FROM FUNCIONARIO f
+JOIN CONSULTA c ON f.funcionario_id = c.medico_id
+WHERE EXTRACT(MONTH FROM c.data_hora) = EXTRACT(MONTH FROM CURRENT_DATE)
+AND f.tipo = 'médico'
+GROUP BY f.funcionario_id, f.nome_completo
+ORDER BY num_consultas DESC;
+
+-- 3. Medicamentos com stock abaixo do mínimo
+SELECT nome, quantidade_stock, stock_minimo
+FROM MEDICAMENTO
+WHERE quantidade_stock < stock_minimo;
+
+-- 4. Utentes com mais de 2 consultas no último mês (subquery)
+SELECT u.nome_completo, COUNT(c.consulta_id) as total_consultas
+FROM UTENTE u
+JOIN CONSULTA c ON u.utente_id = c.utente_id
+WHERE c.data_hora >= CURRENT_DATE - INTERVAL '1 month'
+GROUP BY u.utente_id, u.nome_completo
+HAVING COUNT(c.consulta_id) > 2;
+
+-- 5. Horários disponíveis de um médico específico para hoje
+SELECT hm.hora_inicio, hm.hora_fim
+FROM HORARIO_MEDICO hm
+LEFT JOIN CONSULTA c ON hm.medico_id = c.medico_id 
+AND DATE(c.data_hora) = CURRENT_DATE
+WHERE hm.medico_id = 1
+AND hm.dia_semana = EXTRACT(DOW FROM CURRENT_DATE)
+AND c.consulta_id IS NULL;
+
+-- 6. Relatórios médicos com prescrições (join complexo)
+SELECT u.nome_completo as utente, f.nome_completo as medico, 
+       rm.descricao_problema, rm.prescricoes
+FROM RELATORIO_MEDICO rm
+JOIN CONSULTA c ON rm.consulta_id = c.consulta_id
+JOIN UTENTE u ON c.utente_id = u.utente_id
+JOIN FUNCIONARIO f ON rm.medico_id = f.funcionario_id
+WHERE rm.prescricoes IS NOT NULL;
+
+-- 7. Média de consultas por dia da semana
+SELECT EXTRACT(DOW FROM data_hora) as dia_semana,
+       COUNT(*) / COUNT(DISTINCT DATE(data_hora)) as media_consultas
+FROM CONSULTA
+GROUP BY EXTRACT(DOW FROM data_hora)
+ORDER BY dia_semana;
+
+-- 8. Utentes atualmente internados
+SELECT u.nome_completo, i.data_entrada, i.quarto, i.cama, f.nome_completo as medico
+FROM INTERNAMENTO i
+JOIN UTENTE u ON i.utente_id = u.utente_id
+JOIN FUNCIONARIO f ON i.medico_id = f.funcionario_id
+WHERE i.data_alta_real IS NULL;
+
+-- 9. Top 5 medicamentos mais prescritos (agregação)
+SELECT m.nome, COUNT(rm.relatorio_id) as vezes_prescrito
+FROM MEDICAMENTO m
+JOIN RELATORIO_MEDICO rm ON rm.prescricoes LIKE '%' || m.nome || '%'
+GROUP BY m.medicamento_id, m.nome
+ORDER BY vezes_prescrito DESC
+LIMIT 5;
+
+-- 10. Funcionários com maior carga horária semanal
+SELECT f.nome_completo, 
+       SUM(EXTRACT(EPOCH FROM (hm.hora_fim - hm.hora_inicio))/3600) as horas_semanais
+FROM FUNCIONARIO f
+JOIN HORARIO_MEDICO hm ON f.funcionario_id = hm.medico_id
+WHERE f.tipo = 'médico'
+GROUP BY f.funcionario_id, f.nome_completo
+ORDER BY horas_semanais DESC;

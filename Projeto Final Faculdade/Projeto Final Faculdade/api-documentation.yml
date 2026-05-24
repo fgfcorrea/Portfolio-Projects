@@ -1,0 +1,1076 @@
+openapi: 3.0.3
+info:
+  title: PTR Project API
+  description: |
+    API documentation for the PTR Project e-commerce platform.
+    This API handles user management, product catalog, orders, shipping, donations, and charity events.
+  version: 1.0.0
+  contact:
+    email: fc54977@alunos.fc.ul.pt
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:4000/api
+    description: Development server
+  - url: https://your-production-domain.com/api
+    description: Production server
+
+tags:
+  - name: Authentication
+    description: User registration, login, and profile management
+  - name: Products
+    description: Product catalog and search functionality
+  - name: Cart
+    description: Shopping cart operations
+  - name: Orders
+    description: Order management and payment processing
+  - name: Stores
+    description: Store management
+  - name: Workers
+    description: Employee/worker management
+  - name: Shipping
+    description: Shipping methods and calculations
+  - name: Invoices
+    description: Invoice generation and management
+  - name: Donations
+    description: Charity donations
+  - name: Charity Events
+    description: Charity event organization
+  - name: Repairs
+    description: Product repair services
+  - name: Statistics
+    description: Analytics and reporting
+  - name: Roles
+    description: User role management
+
+paths:
+  # Authentication endpoints
+  /register:
+    post:
+      tags:
+        - Authentication
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+                - nif
+                - nic
+                - sexo
+                - telemovel
+                - dataNascimento
+                - morada
+              properties:
+                name:
+                  type: string
+                  example: "João Silva"
+                email:
+                  type: string
+                  format: email
+                  example: "joao@example.com"
+                password:
+                  type: string
+                  minLength: 6
+                  example: "password123"
+                nif:
+                  type: integer
+                  example: 123456789
+                nic:
+                  type: integer
+                  example: 12345678
+                sexo:
+                  type: string
+                  enum: [masculino, feminino, outro]
+                  example: "masculino"
+                telemovel:
+                  type: integer
+                  example: 912345678
+                dataNascimento:
+                  type: string
+                  format: date
+                  example: "1990-01-01"
+                morada:
+                  type: string
+                  example: "Rua da Liberdade, 123, Lisboa"
+      responses:
+        '201':
+          description: User registered successfully
+        '400':
+          description: Bad request - validation errors
+        '409':
+          description: User already exists
+
+  /login:
+    post:
+      tags:
+        - Authentication
+      summary: User login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: Invalid credentials
+
+  /logout:
+    post:
+      tags:
+        - Authentication
+      summary: User logout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+
+  /profile:
+    get:
+      tags:
+        - Authentication
+      summary: Get user profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /updateProfile:
+    put:
+      tags:
+        - Authentication
+      summary: Update user profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+      responses:
+        '200':
+          description: Profile updated successfully
+
+  # Product endpoints
+  /search:
+    get:
+      tags:
+        - Products
+      summary: Search products
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+          example: "smartphone"
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+
+  /advancedSearch:
+    get:
+      tags:
+        - Products
+      summary: Advanced product search with filters
+      parameters:
+        - name: brand
+          in: query
+          schema:
+            type: string
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Advanced search results
+
+  /mostRecent:
+    get:
+      tags:
+        - Products
+      summary: Get most recently added products
+      responses:
+        '200':
+          description: Most recent products
+
+  /getAllProductsInCatalogue:
+    get:
+      tags:
+        - Products
+      summary: Get all products in catalogue
+      responses:
+        '200':
+          description: All catalogue products
+
+  /getProductById:
+    get:
+      tags:
+        - Products
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Product details
+
+  /interested:
+    put:
+      tags:
+        - Products
+      summary: Mark interest in a product
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: string
+      responses:
+        '200':
+          description: Interest marked successfully
+
+  # Cart endpoints
+  /getUsercart:
+    get:
+      tags:
+        - Cart
+      summary: Get user's cart
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User's cart contents
+
+  /remove:
+    delete:
+      tags:
+        - Cart
+      summary: Remove item from cart
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Item removed from cart
+
+  /confirm:
+    get:
+      tags:
+        - Cart
+      summary: Confirm cart for checkout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cart confirmed
+
+  # Order endpoints
+  /buyProduct:
+    post:
+      tags:
+        - Orders
+      summary: Purchase a product
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: string
+                quantity:
+                  type: integer
+      responses:
+        '200':
+          description: Product purchased successfully
+
+  # PayPal endpoints
+  /create-order:
+    post:
+      tags:
+        - Orders
+      summary: Create PayPal order
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: PayPal order created
+
+  /capture:
+    post:
+      tags:
+        - Orders
+      summary: Capture PayPal payment
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Payment captured successfully
+
+  # Store endpoints
+  /getAllStores:
+    get:
+      tags:
+        - Stores
+      summary: Get all stores
+      responses:
+        '200':
+          description: List of all stores
+
+  /addStore:
+    post:
+      tags:
+        - Stores
+      summary: Add a new store
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Store'
+      responses:
+        '201':
+          description: Store created successfully
+
+  /deleteStore:
+    delete:
+      tags:
+        - Stores
+      summary: Delete a store
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Store deleted successfully
+
+  /editStore:
+    put:
+      tags:
+        - Stores
+      summary: Edit store information
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Store updated successfully
+
+  # Worker endpoints
+  /addWorker:
+    put:
+      tags:
+        - Workers
+      summary: Add a new worker
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Worker added successfully
+
+  /deleteWorker:
+    put:
+      tags:
+        - Workers
+      summary: Remove a worker
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Worker removed successfully
+
+  # Product management (Employee)
+  /addProduct:
+    post:
+      tags:
+        - Products
+      summary: Add a new product (Employee only)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Product added successfully
+
+  /addProductToCatalogue:
+    post:
+      tags:
+        - Products
+      summary: Add product to catalogue with image
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                fotoProduto:
+                  type: string
+                  format: binary
+                marca:
+                  type: string
+                modelo:
+                  type: string
+                preco:
+                  type: number
+      responses:
+        '201':
+          description: Product added to catalogue
+
+  /removeProductToCatalogue:
+    delete:
+      tags:
+        - Products
+      summary: Remove product from catalogue
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Product removed from catalogue
+
+  /updateProductInCatalogue:
+    put:
+      tags:
+        - Products
+      summary: Update product in catalogue
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                fotoProduto:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Product updated successfully
+
+  # Repair endpoints
+  /addProductRepair:
+    post:
+      tags:
+        - Repairs
+      summary: Add product for repair
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Repair request created
+
+  /getRepairsByStore:
+    get:
+      tags:
+        - Repairs
+      summary: Get repairs by store
+      responses:
+        '200':
+          description: List of repairs
+
+  /getRepairById:
+    get:
+      tags:
+        - Repairs
+      summary: Get repair details by ID
+      responses:
+        '200':
+          description: Repair details
+
+  /updateRepairStatus:
+    put:
+      tags:
+        - Repairs
+      summary: Update repair status
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Repair status updated
+
+  /sendRepairStatusEmail:
+    post:
+      tags:
+        - Repairs
+      summary: Send repair status email notification
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Email sent successfully
+
+  # Shipping endpoints
+  /shipping/methods:
+    get:
+      tags:
+        - Shipping
+      summary: Get available shipping methods
+      responses:
+        '200':
+          description: List of shipping methods
+    post:
+      tags:
+        - Shipping
+      summary: Create new shipping method
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Shipping method created
+
+  /shipping/methods/{id}:
+    put:
+      tags:
+        - Shipping
+      summary: Update shipping method
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Shipping method updated
+    delete:
+      tags:
+        - Shipping
+      summary: Delete shipping method
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Shipping method deleted
+
+  /shipping/calculate:
+    post:
+      tags:
+        - Shipping
+      summary: Calculate shipping cost
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items:
+                    type: object
+                destination:
+                  type: string
+      responses:
+        '200':
+          description: Shipping cost calculated
+
+  # Invoice endpoints
+  /invoices/generate:
+    post:
+      tags:
+        - Invoices
+      summary: Generate invoice
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Invoice generated
+
+  /invoices/user:
+    get:
+      tags:
+        - Invoices
+      summary: Get user's invoices
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User's invoices
+
+  /invoices/{invoiceId}:
+    get:
+      tags:
+        - Invoices
+      summary: Get invoice by ID
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Invoice details
+
+  # Donation endpoints
+  /donors/donate:
+    post:
+      tags:
+        - Donations
+      summary: Make a donation
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: number
+                charityId:
+                  type: string
+      responses:
+        '201':
+          description: Donation made successfully
+
+  /donors/history:
+    get:
+      tags:
+        - Donations
+      summary: Get donation history
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Donation history
+
+  # Charity events endpoints
+  /createCharityEvent:
+    post:
+      tags:
+        - Charity Events
+      summary: Create charity event
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CharityEvent'
+      responses:
+        '201':
+          description: Charity event created
+
+  /charity/all:
+    get:
+      tags:
+        - Charity Events
+      summary: Get all charity events
+      responses:
+        '200':
+          description: List of all charity events
+
+  /charity/{charityId}:
+    get:
+      tags:
+        - Charity Events
+      summary: Get charity event details
+      parameters:
+        - name: charityId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Charity event details
+
+  /organizers/charity/{charityId}:
+    put:
+      tags:
+        - Charity Events
+      summary: Update charity event
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: charityId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Charity event updated
+
+  /organizers/events:
+    get:
+      tags:
+        - Charity Events
+      summary: Get organized events
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of organized events
+
+  # Statistics endpoints
+  /statistics/stores:
+    get:
+      tags:
+        - Statistics
+      summary: Get store statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Store statistics
+
+  /statistics/repairs:
+    get:
+      tags:
+        - Statistics
+      summary: Get repair statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Repair statistics
+
+  /statistics/charities:
+    get:
+      tags:
+        - Statistics
+      summary: Get charity statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Charity statistics
+
+  /statistics/brandSellingTime:
+    get:
+      tags:
+        - Statistics
+      summary: Get brand selling time statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Brand selling time statistics
+
+  /statistics/interest:
+    get:
+      tags:
+        - Statistics
+      summary: Get interest statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Interest statistics
+
+  # Role management endpoints
+  /roles/add:
+    post:
+      tags:
+        - Roles
+      summary: Add role to user
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+                role:
+                  type: string
+                  enum: [admin, employee, donor, organizer]
+      responses:
+        '200':
+          description: Role added successfully
+
+  /roles/remove:
+    post:
+      tags:
+        - Roles
+      summary: Remove role from user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Role removed successfully
+
+  /roles/users:
+    get:
+      tags:
+        - Roles
+      summary: Get users by role
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: role
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Users with specified role
+
+  # Reports endpoints
+  /createReport:
+    post:
+      tags:
+        - Statistics
+      summary: Create a report
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Report created
+
+  /getReports:
+    get:
+      tags:
+        - Statistics
+      summary: Get all reports
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of reports
+
+  # Health check
+  /health:
+    get:
+      tags:
+        - System
+      summary: Health check endpoint
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "OK"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+        nif:
+          type: integer
+        nic:
+          type: integer
+        nome:
+          type: string
+        sexo:
+          type: string
+          enum: [masculino, feminino, outro]
+        telemovel:
+          type: integer
+        email:
+          type: string
+          format: email
+        dataNascimento:
+          type: string
+          format: date
+        morada:
+          type: string
+        numFuncionario:
+          type: integer
+        roles:
+          type: array
+          items:
+            type: string
+        cart:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        interested:
+          type: array
+          items:
+            type: object
+            properties:
+              productId:
+                type: string
+
+    UserUpdate:
+      type: object
+      properties:
+        nome:
+          type: string
+        sexo:
+          type: string
+          enum: [masculino, feminino, outro]
+        telemovel:
+          type: integer
+        email:
+          type: string
+          format: email
+        morada:
+          type: string
+
+    CartItem:
+      type: object
+      properties:
+        listingId:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+        price:
+          type: number
+
+    Product:
+      type: object
+      properties:
+        _id:
+          type: string
+        marca:
+          type: string
+        modelo:
+          type: string
+        tipo:
+          type: string
+        preco:
+          type: number
+        descricao:
+          type: string
+        fotoProduto:
+          type: string
+        estado:
+          type: string
+        garantia:
+          type: integer
+
+    Store:
+      type: object
+      properties:
+        _id:
+          type: string
+        nome:
+          type: string
+        morada:
+          type: string
+        telefone:
+          type: string
+        email:
+          type: string
+        horario:
+          type: string
+
+    CharityEvent:
+      type: object
+      properties:
+        _id:
+          type: string
+        nome:
+          type: string
+        descricao:
+          type: string
+        dataInicio:
+          type: string
+          format: date-time
+        dataFim:
+          type: string
+          format: date-time
+        metaDoacoes:
+          type: number
+        doacoesArrecadadas:
+          type: number
+        organizador:
+          type: string
+
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+        error:
+          type: string
+        statusCode:
+          type: integer
+
+security:
+  - bearerAuth: []

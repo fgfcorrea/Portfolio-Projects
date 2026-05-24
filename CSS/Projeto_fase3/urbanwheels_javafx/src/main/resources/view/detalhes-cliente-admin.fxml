@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="pt.ul.fc.di.css.javafx.controller.DetalhesClienteAdminController"
+           styleClass="root-container" stylesheets="@../css/detalhes-cliente-admin.css">
+    
+    <!-- CONTEÚDO PRINCIPAL -->
+    <VBox styleClass="container" VBox.vgrow="ALWAYS">
+        <BorderPane VBox.vgrow="ALWAYS">
+            <left>
+                <VBox fx:id="sidebar" styleClass="sidebar" spacing="15">
+                    <padding>
+                        <Insets top="30" left="20" right="20" bottom="20"/>
+                    </padding>
+                    
+                    <Label text="Navegação" styleClass="sidebar-title"/>
+                    
+                    <Button text="← Meu Painel" onAction="#voltarAoPainel" 
+                            styleClass="menu-btn, btn-meu-painel"/>
+                    
+                    <Button text="Lista de Clientes" onAction="#voltarListaClientes" 
+                            styleClass="menu-btn, btn-lista"/>
+                    
+                    <Region VBox.vgrow="ALWAYS"/>
+                    
+                    <Button text="Logout" onAction="#onLogout" styleClass="menu-btn, btn-logout"/>
+                </VBox>
+            </left>
+            
+            <center>
+                <VBox styleClass="main-content" spacing="30" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="40" right="40" bottom="40" left="40"/>
+                    </padding>
+                    
+                    <Label text="Ficha de Cliente" styleClass="main-title"/>
+                    
+                    <VBox styleClass="card-panel">
+                        <GridPane hgap="40" vgap="20">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="33"/>
+                            </columnConstraints>
+
+                            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="ID CLIENTE" styleClass="info-label"/>
+                                <Label fx:id="lblId" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="NOME" styleClass="info-label"/>
+                                <Label fx:id="lblNome" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label text="SUBSCRIÇÃO" styleClass="info-label"/>
+                                <Label fx:id="lblSubscricao" text="--" styleClass="badge-subscricao"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="EMAIL" styleClass="info-label"/>
+                                <Label fx:id="lblEmail" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label text="VIAGENS TOTAIS" styleClass="info-label"/>
+                                <Label fx:id="lblViagens" text="0" styleClass="info-value"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                    
+                    <Label text="Histórico de Viagens" styleClass="section-title"/>
+                    
+                    <VBox styleClass="card-panel-table" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="tabelaViagens" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+                            <columns>
+                                <TableColumn text="ID" prefWidth="60"/>
+                                <TableColumn text="Bicicleta" prefWidth="100"/>
+                                <TableColumn text="Origem" prefWidth="100"/>
+                                <TableColumn text="Destino" prefWidth="100"/>
+                                <TableColumn text="Início" prefWidth="150"/>
+                                <TableColumn text="Fim" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </center>
+        </BorderPane>
+    </VBox>
+    
+</StackPane>

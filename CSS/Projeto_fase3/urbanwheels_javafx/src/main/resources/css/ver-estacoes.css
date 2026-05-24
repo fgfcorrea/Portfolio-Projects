@@ -1,0 +1,124 @@
+/* Root Container */
+.root-container {
+    -fx-background-color: linear-gradient(to bottom right, #667eea, #764ba2);
+}
+
+/* Container Principal */
+.container {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 5);
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #2c3e50;
+    -fx-pref-width: 180;
+}
+
+.sidebar-title {
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 15 0;
+    -fx-border-color: transparent transparent #34495e transparent;
+    -fx-border-width: 1;
+}
+
+/* Botões do Menu */
+.menu-btn {
+    -fx-pref-width: 140;
+    -fx-min-width: 140;
+    -fx-padding: 12 15;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-text-alignment: left;
+}
+
+.btn-meu-painel {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+.btn-meu-painel:hover {
+    -fx-background-color: #2980b9;
+}
+
+/* Main Content */
+.main-content {
+    -fx-background-color: #f8f9fa;
+}
+
+.main-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Card Panel */
+.card-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+    -fx-padding: 0 0 15 0;
+}
+
+/* Tabela Moderna */
+.modern-table {
+    -fx-background-color: white;
+}
+
+.modern-table .column-header {
+    -fx-background-color: #ecf0f1;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 10;
+}
+
+.modern-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #ecf0f1 transparent;
+}
+
+.modern-table .table-row-cell:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.modern-table .table-row-cell:selected {
+    -fx-background-color: #e3f2fd;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 25, 0, 0, 5);
+    -fx-max-width: 600;
+}
+
+/* Botões */
+.btn-secondary {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: white;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+.btn-secondary:hover {
+    -fx-background-color: #7f8c8d;
+}

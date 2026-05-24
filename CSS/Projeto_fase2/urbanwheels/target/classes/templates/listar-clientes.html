@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Clientes</title>
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
+    
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            padding: 40px;
+            display: flex;
+            justify-content: center; 
+            min-height: 100vh;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1000px; 
+            text-align: center;
+            height: fit-content; 
+        }
+
+       h1 { color: #333; margin-bottom: 1.5rem; }
+
+        /* Estilo da Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff; /* Azul */
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover { background-color: #f1f1f1; }
+
+        /* Bot o Detalhes */
+        .btn-detalhes {
+            background-color: #17a2b8; /* Azul turquesa */
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-detalhes:hover { background-color: #138496; }
+
+        .link-voltar {
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .header-wrapper {
+    position: relative; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin-bottom: 1.5rem;
+    height: 50px; 
+}
+
+
+.header-wrapper h1 {
+    margin: 0;
+}
+
+.btn-top-right {
+    position: absolute; 
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%); 
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-top-right:hover {
+    transform: translateY(-50%) scale(1.05); 
+}
+
+/* Cores espec ficas */
+.btn-admin-color {
+    background-color: #6f42c1; 
+}
+.btn-admin-color:hover {
+    background-color: #5a32a3;
+}
+
+.btn-cliente-color {
+    background-color: #007bff; 
+}
+.btn-cliente-color:hover {
+    background-color: #0056b3;
+}
+        
+        .error { color: red; margin-bottom: 15px; }
+
+        .dataTables_wrapper .dataTables_filter, 
+        .dataTables_wrapper .dataTables_length {
+            text-align: right; 
+            margin-bottom: 10px;
+        }
+        .dataTables_wrapper .dataTables_length {
+            text-align: left;
+        }
+        .dataTables_wrapper .dataTables_paginate {
+            text-align: center;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header-wrapper">
+        <h1>Clientes Registados</h1>
+        
+        <a th:href="@{/web/users/administradores}" class="btn-top-right btn-admin-color">
+            Administradores
+        </a>
+    </div>
+
+    <div th:if="${msgError}" class="error">
+        <span th:text="${msgError}"></span>
+    </div>
+
+    <table id="tabelaClientes">         <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Subscri  o</th>
+                <th>Viagens</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cliente : ${listaClientes}">
+                <td th:text="${cliente.id}"></td>
+                <td th:text="${cliente.nome}"></td>
+                <td th:text="${cliente.email}"></td>
+                <td th:text="${cliente.tipoSubscricao}"></td>
+                <td th:text="${cliente.numeroViagens}"></td>
+                <td>
+                    <a th:href="@{/web/users/clientes/detalhes/{id}(id=${cliente.id})}" class="btn-detalhes">Detalhes</a>
+                </td>
+            </tr>
+                        <tr th:if="${#lists.isEmpty(listaClientes)}">
+                <td colspan="6" style="text-align:center; padding: 20px; color: gray;">
+                    Nenhum cliente encontrado.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/web/users/administradores/detalhes/{id}(id=${session.admin.id})}" class="link-voltar">Voltar</a>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+
+<script th:inline="none"> 
+    $(document).ready(function() {
+        $('#tabelaClientes').DataTable({
+            "language": {
+                url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/pt-PT.json"
+                },
+            "paging": true,
+            "searching": true,
+            "info": true,
+            "order": [[ 0, "asc" ]]
+        });
+    });
+</script>
+</body>
+</html>

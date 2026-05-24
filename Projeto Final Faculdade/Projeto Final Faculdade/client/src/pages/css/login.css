@@ -1,0 +1,59 @@
+
+/** ADD YOUR AWESOME CODES HERE **/
+
+/* Login container styling */
+.login-container {
+   display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+height: 50vh; /* Full viewport height */
+width: 100vw;  /* Full viewport width */
+background: white;
+}
+
+/* Heading style */
+.login-container h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #007bff;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.register-link{
+    color: #007bff !important;
+    margin: 10px 0;
+    font-weight: bold;
+    text-decoration: none;
+    
+}
+.register-link:hover {
+    color: #0056b3 !important;
+}
+
+/* Input field styling */
+.login-input-box {
+    width: 80%; /* Adjust width for responsiveness */
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Login button styling */
+.login-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Hover effect for button */
+.login-btn:hover {
+    background-color: #0056b3;
+}

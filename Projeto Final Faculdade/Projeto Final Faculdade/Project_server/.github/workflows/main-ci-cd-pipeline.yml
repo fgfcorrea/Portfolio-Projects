@@ -1,0 +1,116 @@
+# .github/workflows/api-ci.yml
+name: API CI/CD
+
+on:
+  push:
+    branches:
+      - main # Trigger on pushes to the main branch
+      - feature/server # Trigger on pushes to your feature/server branch
+      - feature/teste-deploy-vm # Trigger on pushes to your test branch
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test-server:
+    runs-on: ubuntu-latest # Use a fresh Ubuntu runner provided by GitHub Actions
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4 # Action to checkout your repository code
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20' # Specify your Node.js version (e.g., 18, 20, 22)
+        cache: 'npm' # Cache npm dependencies for faster builds
+        cache-dependency-path: server/package-lock.json # Path to your package-lock.json for caching
+
+    - name: Install Dependencies
+      run: npm install # Installs both dependencies and devDependencies
+      working-directory: server/
+
+    - name: NPM Audit Server Dependencies
+      run: npm audit --audit-level=high # Fails CI for high or critical vulnerabilities
+      working-directory: server/
+
+    - name: Create .env.test (for CI/CD)
+      # This step creates the .env.test file securely from GitHub Secrets
+      # DO NOT hardcode sensitive values here.
+      run: |
+        echo "MONGODB_URI_TEST=${{ secrets.MONGODB_URI_TEST }}" >> .env.test
+        echo "JWT_SECRET=${{ secrets.JWT_SECRET }}" >> .env.test
+        echo "PAYPAL_CLIENT_ID=${{ secrets.PAYPAL_CLIENT_ID }}" >> .env.test
+        echo "PAYPAL_CLIENT_SECRET=${{ secrets.PAYPAL_CLIENT_SECRET }}" >> .env.test
+        echo "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}" >> .env.test
+        echo "PORT=4000" >> .env.test # Add any other non-sensitive vars needed
+      working-directory: server/ # Specify the server directory
+
+    - name: List test files (debugging)
+      run: find . -name "*.test.js" | sort
+      working-directory: server/
+
+    - name: Run API Unit Tests
+      run: npm test -- --passWithNoTests
+      working-directory: server/ # Execute the unit tests
+
+    - name: Run API Acceptance Tests
+      run: npm run test:acceptance
+      working-directory: server/ # Specify the server directory
+
+
+    - name: Install k6
+      run: |
+        sudo gpg -k
+        sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+        echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+        sudo apt-get update
+        sudo apt-get install k6
+
+    - name: Start Server in Background for Load Testing
+      run: npm start &
+      working-directory: server/
+      env:
+        MONGODB_URI_TEST: ${{ secrets.MONGODB_URI_TEST }}
+        JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+        PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+        RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        PORT: 4000
+
+    - name: Wait for Server to Start
+      run: |
+        echo "Waiting for server to start..."
+        sleep 15
+        curl -f https://techcycle.me/api/health || (echo "Server health check failed" && exit 1)
+
+    - name: Run k6 Load Tests Against Production
+      run: k6 run api_load_test.js
+      working-directory: server/
+      env:
+        API_BASE_URL: https://techcycle.me/api
+        FRONTEND_BASE_URL: https://techcycle.me
+
+  build-and-test-client: # New job for client tests
+    runs-on: ubuntu-latest
+    needs: build-and-test-server # Optional: if you want server tests to pass first
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js for Client
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20' # Or your client's Node.js version
+        cache: 'npm'
+        cache-dependency-path: package-lock.json # Assuming root package-lock.json
+
+    - name: Install Client Dependencies
+      run: npm install
+
+    - name: NPM Audit Client Dependencies
+      run: npm audit --audit-level=high # Fails CI for high or critical vulnerabilities
+
+    - name: Run Client Unit Tests
+      run: CI=true npm test # CI=true ensures tests run once and not in watch mode
+

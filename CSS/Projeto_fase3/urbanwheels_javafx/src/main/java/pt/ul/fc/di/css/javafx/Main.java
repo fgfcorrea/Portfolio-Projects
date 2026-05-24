@@ -1,0 +1,35 @@
+package pt.ul.fc.di.css.javafx;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.stage.Stage;
+import pt.ul.fc.di.css.javafx.controller.InitController;
+
+
+import java.io.IOException;
+
+public class Main extends Application {
+    @Override
+    public void start(Stage stage) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/view/init.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 1000, 1000);
+        
+        
+        InitController controller = fxmlLoader.getController();
+        controller.setPrimaryStage(stage);
+
+        stage.getIcons().add(new Image(
+                Main.class.getResourceAsStream("/icons/icon.png")
+        ));
+
+        stage.setTitle("UrbanWheels - JavaFX");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch();
+    }
+}

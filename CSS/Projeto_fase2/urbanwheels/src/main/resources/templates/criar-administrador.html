@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registar Administrador</title>
+    <style>
+        /* --- CSS Base --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 { color: #333; margin-bottom: 1.5rem; }
+
+        /* Estilo para Erros */
+        .error-alert {
+            background-color: #fdecea;
+            color: #d93025;
+            border: 1px solid #f5c6cb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            padding: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6f42c1; /* Roxo Admin no focus */
+        }
+
+        /* Botão Roxo para Admin */
+        button {
+            padding: 12px;
+            background-color: #6f42c1; /* Cor Roxa */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #5a32a3;
+        }
+
+        .link-voltar {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link-voltar:hover {
+            text-decoration: underline;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Novo Administrador</h1>
+
+    <div th:if="${msgError}" class="error-alert">
+        <span th:text="${msgError}"></span>
+    </div>
+
+    <form th:action="@{/web/users/administradores/criar}" method="post">
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" th:value="${nome}" required placeholder="Ex: Maria Silva">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" th:value="${email}" required placeholder="admin@urbanwheels.com">
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="password2">Repita a password:</label>
+        <input type="password" id="password2" name="password2" required>
+        <button type="submit">Registar Admin</button>
+    </form>
+
+    <a th:href="@{/web/users/administradores/detalhes/{id}(id=${session.admin.id})}" class="link-voltar">Cancelar e Voltar</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,597 @@
+openapi: 3.0.3
+info:
+  version: 1.0.11
+  title: Introdução ao Swagger e o API do Nosso Projeto
+  description: Swagger é o software de descrição de API que vai ajudar a compreender o nosso API mais facilmente, comentando a medida que vamos implementando o nosso API.
+  
+
+
+tags:
+  - name: Login 
+    description: Operações de Login que o Utilizador pode fazer.
+  - name: Funcionário
+    description: Operações exclusivos a funcionários
+  - name: Equipamento 
+    description: Operações relacionadas com equipamento que o Utilizador pode fazer, incluindo funcionários.
+  - name: Equipamento Funcionário
+    description: Operações relacionadas com equipamento exclusivos para funcionários.
+  - name: Carrinho
+    description: Operações relacionadas com o carrinho de compras
+  - name: Lojas
+    description: Operações relacionadas com lojas
+paths:
+  /Login:
+    get:
+      tags:
+        - Login
+      summary: Fazer login
+      description: Fazer Login do utilizador usando Username e Password
+      operationId: LoginUser
+      parameters:
+      - name: Username
+        in: query
+        description: O nome de utilizador
+        required: True
+        schema:
+          type: string
+      - name: Password
+        in: query
+        description: A password do utilizador
+        required: True
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Operação foi um sucesso. 
+        '404':
+          description: Não foi encontrado utilizador ou password incorreta.
+        '500':
+          description: Erro de servidor
+  /Logout:
+    get:
+      tags:
+        - Login
+      summary: Fazer Logout
+      description: Fazer Logout do utilizador. O utilizador requer ter feito o login
+      operationId: LogoutUser
+      responses:
+        'default':
+          description: Operação foi um sucesso.
+  /DeleteUser:
+    delete:
+      tags:
+        - Login
+      summary: Eliminar utilizador.
+      description: Eliminar permanente o utilizador. Requer que o utilizador tenha feito Login.
+      operationId: deleteUser
+      parameters:
+      - name: Password
+        in: query
+        description: Password do Utilizador para segurança.
+        required: True
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Utilizador eliminado com sucesso.
+        '404':
+          description: Password incorreta.
+    
+  /Register:
+    post:
+      tags:
+        - Login
+      summary: Registar novo utilizador
+      description: Criar novo utilizador a partir da pagina de Registro.  ID É CRIADO AUTOMATICAMENTE NO POST, NAO É RECEBIDO COMO OBJETO.
+      operationId: CreateUser
+      parameters:
+      - name: User 
+        in: query
+        description: Objecto dos parametros de Registo.
+        required: True
+        schema:
+            $ref: '#/components/schemas/User'
+
+      responses:
+        '200':
+          description: Operação foi um sucesso. 
+        '400':
+          description: Informação introduzida incorretamente.
+        '500':
+          description: Erro de servidor.
+  /AddWorker:
+    put:
+      tags:
+        - Funcionário
+      summary: Adicionar trabalhador
+      description: Actualiza o utilizador para um funcionário da loja adicionando um número interno de empregado.
+      operationId: addWorker
+      parameters:
+      - name: Id
+        in: query
+        required: True
+        schema:
+          type: integer
+      - name: Password
+        in: query
+        description: Password do funcionario para segurança. Só um trabalhador da loja pode adicionar outro trabalhador. Um GET dentro de um PUT.
+        required: True
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Operação foi um sucesso.
+        '404':
+          description: Utilizador não foi encontrado ou utilizador não tem acesso.
+  /DeleteWorker:
+    put:
+      tags:
+        - Funcionário
+      summary: Eliminar trabalhador
+      description: Actualiza o utilizador, removendo o numero interno de empregado. oof
+      operationId: removeWorker
+      parameters:
+      - name: Id
+        in: query
+        required: True
+        schema:
+          type: integer
+      - name: Password
+        in: query
+        description: Password do funcionario para segurança. Só um trabalhador da loja pode remover outro trabalhador. Um GET dentro de um PUT.
+        required: True
+        schema:
+          type: string
+        
+      responses:
+        '200':
+          description: Operação foi um sucesso.
+        '404':
+          description: Utilizador não foi encontrado ou utilizador não tem acesso.
+  /CreateReport:
+    get:
+      tags:
+        - Funcionário
+      summary: Criar relatório
+      description: Cria um relatório com varias informações.
+      operationId: createReport
+      parameters:
+      - name: Report
+        in: query
+        description: objecto report. Neste momento só tem data. Adicionar futuramente mais opçoes.
+        required: True
+        schema:
+            $ref: '#/components/schemas/Reports'
+
+      - name: Password
+        in: query
+        description: Password do funcionario para segurança.
+        required: True
+        schema:
+          type: string
+        
+      responses:
+        '200':
+          description: Operação foi um sucesso.
+        '404':
+          description: Nao foi possivel ou utilizador não tem acesso.
+  /CreateCharityEvent:
+    put:
+      tags:
+        - Funcionário
+      summary: Criar evento de caridade
+      description: Cria um evento de caridade com as respetivas informações ID É CRIADO AUTOMATICAMENTE.
+      operationId: createCharityEvent
+      parameters:
+      - name: CharityEvent
+        in: query
+        description: objecto CharityEvent.
+        required: True
+        schema:
+            $ref: '#/components/schemas/Reports'
+
+      - name: Password
+        in: query
+        description: Password do funcionario para segurança.
+        required: True
+        schema:
+          type: string
+        
+      responses:
+        '200':
+          description: Operação foi um sucesso.
+        '404':
+          description: Nao foi possivel ou utilizador não tem acesso.
+        
+      
+        
+  /Search:
+    get:
+      tags:
+        - Equipamento
+      summary: Motor de pesquisa.
+      description: Motor de pesquisa de a lista de equipamento.
+      operationId: Search
+      parameters:
+      - name: Pesquisa
+        in: query
+        description: Nome do produto que o Utilizador deseja.
+        required: False
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Produto encontrado. Retorna uma lista
+        '404':
+          description: Produto não foi encontrado.
+  /AdvancedSearch:
+    get:
+      tags:
+        - Equipamento
+      summary: Motor de Pesquisa Avancado
+      description: Motor de pesquisa mais detalhado com categorias.
+      operationId: advancedSearch
+      parameters:
+      - name: Product 
+        in: query
+        description: Objecto dos parametros de adicionar um produto. O EAN-13 deve estar escondido para clientes.
+        required: False
+        schema:
+            $ref: '#/components/schemas/Product'
+      responses:
+        '200':
+          description: Produto encontrado. Retorna uma lista
+        '404': 
+          description: Produto não foi encontrado.
+  /MostRecent:
+    get:
+      tags:
+        - Equipamento
+      summary: Listas de produtos mais recentes para venda.
+      description: Lista de produtos recentemente adicionados para venda.
+      responses:
+        'default':
+          description: lista de produtos.
+  /Interested:
+    put:
+      tags:
+        - Equipamento
+      summary: Indicar interesse de um equipamento. INCOMPLETO.
+      description: Indicar interesse de um equipamento especifico no caso de ficar disponivel. No futuro indicar especificações como marca ou modelo. 
+      responses:
+        '200': 
+          description: Operação foi um sucesso.
+  /BuyProduct:
+    post:
+      tags:
+        - Equipamento
+      summary: Adicionar produto ao carrinho.
+      description: Adicionar produto a um carrinho de compras com a intenção de pagar.
+      operationId: buyProduct
+      responses:
+        '200':
+          description: Produto adicionado com sucesso.
+      
+  /AddProduct:
+    put:
+      tags:
+        - Equipamento Funcionário
+      summary: Adicionar produto para venda.
+      description: Adicionar um produto para venda. É ATRIBUIDO AUTOMATICAMENTE A DATA DE TRANSAÇÃO E UM NUMERO DE EXEMPLAR NO PUT. Só utilizadores com permissão especial podem fazer(Funcionários). 
+      operationId: addProduct
+      parameters:
+      - name: Id Produto do Catalogo
+        in: query
+        description: Id do produto do Catalogo correspondente com o equipamento do utilizador.
+        required: True
+        schema:
+          type: string
+      - name: Valor
+        in: query
+        description: Valor em euros do produto.
+        required: True
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Produto adicionado com sucesso.
+        '404':
+          description: Produto não existe no catalogo. Valores mal introduzidos.
+  /AddProductRepair:
+    post:
+      tags:
+        - Equipamento Funcionário
+      summary: Adicionar produto para reparações.
+      description: Adicionar um equipamento para fazer reparações. Semelhante a uma compra mas com mais informações.É ATRIBUIDO AUTOMATICAMENTE O ID E A DATA EM QUE O PRODUTO FOI RECEBIDO PARA REPARAÇÕES.
+      operationId: addProductRepair
+      parameters:
+      - name: Client Object
+        in: query
+        description: Informação do Cliente em objecto.
+        required: True
+        schema: 
+          $ref: '#/components/schemas/User'
+      - name: Product Object
+        in: query
+        description : Informação do produto a reparar em objecto.
+        required: True
+        schema:
+          $ref: '#/components/schemas/Repairs'
+      responses:
+        '200':
+          description: Produto adicionado com sucesso.
+        '404':
+          description: Produto não existe no catalogo. Valores mal introduzidos.
+      
+  /AddProductToCatalogue:
+    post:
+      tags:
+        - Equipamento Funcionário
+      summary: Adicionar produto para o catalogo de produtos.
+      description: Adicionar um produto para o catalogo de produtos. O PRODUTO ID DEVE SER CRIADO AUTOMATICAMENTE. Funcionalidade só para funcionários.
+      operationId: addToCatalogue
+      parameters:
+      - name: Product 
+        in: query
+        description: Objecto dos parametros de adicionar um produto.
+        required: True
+        schema:
+            $ref: '#/components/schemas/Product'
+      responses:
+        '200':
+          description: Produto adicionado com sucesso.
+        '404': 
+          description: Parametros mal introduzidos.
+  /RemoveProductToCatalogue:
+    delete:
+      tags:
+        - Equipamento Funcionário
+      summary: Remover produto do catalogo de equipamento.
+      description: Remover um produto do catalogo de equipamentos. Exclusivos para funcionários.
+      operationId: removeProductFromCatalogue
+      parameters:
+      - name: Id Produto do Catalogo
+        in: query
+        description: Id Produto do Catalogo que quero remover.
+        required: True
+        schema:
+          type: string
+      - name: Password
+        in: query
+        description: Password do funcionario para segurança. Um GET dentro de um Delete.
+        required: True
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Produto removido com sucesso.
+        '404':
+          description: Produto não encontrado ou password incorreta.
+      
+  /Remove:
+    delete:
+      tags:
+        - Carrinho
+      summary: Remover produto do carrinho
+      description: Remover um produto do carrinho de compras.
+      operationId: Remove
+      responses:
+        '200': 
+          description: Operação foi um sucesso.
+        
+  /Confirm:
+    get:
+      tags:
+        - Carrinho
+      summary: Finalizar compra.
+      description: Confirmar e finalizar compra com os produtos no carrinho de compras.
+      operationId: Finalize
+      responses:
+        '200':
+          description: Operação foi um sucesso. Remover produto(s) da lista de equipamento, guardar informação da compra num histórico e reencaminhar utilizador para o serviço de pagamento.
+        '404':
+          description: Não há produto no carrinho.
+  /AddStore:
+    post:
+      tags:
+        - Lojas
+      summary: Adicionar Loja.
+      description: Adicionar uma loja ou uma entidade sem fins lucrativos. É CRIADO AUTOMATICAMENTE UM ID DA LOJA NO POST
+      operationId: addStore
+      parameters:
+      - name: Store
+        in: query
+        description: Objecto dos parametros de criar uma loja.
+        required: True
+        schema:
+            $ref: '#/components/schemas/Store'
+
+      responses:
+        '200':
+          description: Adicionado com sucesso.
+        '400':
+          description: Algum parametro mal introduzido.
+  /DeleteStore:
+    delete:
+      tags:
+        - Lojas
+      summary: Eliminar loja.
+      description: Eliminar uma loja especifica de acordo com o NIPC
+      operationId: deleteStore
+      parameters:
+      - name: NIPC
+        in: query
+        description: NIPC da loja para ser eliminada.
+        required: True
+        schema:
+          type: integer
+      - name: Password
+        in: query
+        description: Password do funcionario para segurança. Um GET dentro de um Delete.
+        required: True
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Eliminado com sucesso.
+        '400':
+          description: Algum parametro mal introduzido.
+         
+components:
+  schemas:
+    User:
+      required:
+        - Nif
+        - Nic
+        - Nome
+        - Sexo
+        - Telemovel
+        - Email
+        - Data de Nascimento
+        - Morada
+      type: object
+      properties:
+        Nif:
+          type: integer
+          description: Numero de identificação fiscal
+          example: 457722989
+        Nic:
+          type: integer
+          description: numero do cartão de cidadão
+          example: 50854679
+        Nome:
+          type: string
+          example: João
+        Sexo:
+          type: string
+          enum:
+            - Masculino
+            - Feminino
+            - Outro
+          example: Masculino
+        Telemovel:
+          type: integer
+          example: 961394457
+        Email:
+          type: string
+          format: email
+          example: emaildojoao@gmail.com
+        Data de Nascimento:
+          type: string
+          format: date
+          example: 08/04/1997
+        Morada:
+          type: string
+          example: Rua da amora 2100-345
+    Product:
+      type: object
+      required:
+        - EAN-13
+        - Tipo
+        - Marca
+        - Modelo
+        - Preço
+        - Ano de Lançamento
+        - Foto do Produto
+      properties:
+        EAN-13:
+          description: O numero do codigo de barras do produto.
+          type: integer
+          example: 4 120984 778265
+        Tipo:
+          type: string
+          example: Impressora
+        Marca:
+          type: string
+          example: HP
+        Modelo:
+          type: string
+          example: LaserjetP2842e
+        Preço:
+          type: integer
+          example: 159.99
+        Ano de Lançamento:
+          type: string
+          format: date
+          example: 2022
+        Foto do Produto:
+          description : Meti em string mas deve ser do um tipo diferente.
+          type: string
+          example: Foto do Produto
+    Store:
+      type: object
+      required:
+        - NIPC
+        - Nome
+        - Numero de telemovel
+        - Email
+        - Morada
+      properties:
+        NIPC:
+          type: integer
+          description : Numero de identificação de pessoa coletiva.
+          example: 545338781
+        Nome: 
+          type: string
+          example: Loja B&R Buy and Repair
+        Numero de telemovel:
+          type: integer
+          example: 961453923
+        Email:
+          type: string
+          format: email
+          example: buyandrepair@b&r.com
+        Morada:
+          type: string
+          example: Rua Sargento Tomas Costa 2110 - 123
+    Repairs:
+      type: object
+      required:
+        - Id Product
+        - Problem Description
+        - Repair Budget
+        - Received
+        - Store
+      properties:
+        Id Product:
+          type: string
+          description: Id do produto a reparar
+          example: 1dk3o55k
+        Problem Description:
+          type: string
+          description: Uma descrição do problema do produto que precisa de ser reparado.
+          example: Telemovel Android com vidro partido.
+        Repair Budget:
+          type: integer
+          description: Preço da reparação
+          example: 30,00
+        Received:
+          type: string
+          description: Nome do Empregado que recebeu
+          example: Eusébio
+        Store:
+          type: string
+          description: Nome da loja
+          example: B&R Buy and Repair - Mafra
+    Reports:
+      type: object
+      required:
+        - Date From
+        - Date till
+      properties:
+        Date From:
+          type: string
+          format: Date
+          description: Data do relatório onde começar
+          example: 01-01-25
+        Date till:
+          type: string
+          format: Date
+          description: Data do relatório onde acabar
+          example: 31-01-25
+    Charity:
+      type: object
+
+    
+      
+          

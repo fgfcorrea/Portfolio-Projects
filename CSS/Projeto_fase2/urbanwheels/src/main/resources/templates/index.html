@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>UrbanWheels - Mobilidade Urbana</title>
+    <style>
+        /* --- Reset e Layout Base --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; 
+            color: #333;
+        }
+
+        main {
+            flex: 1; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .hero-card {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px); 
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            letter-spacing: -1px;
+        }
+
+        p.tagline {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            margin-bottom: 2.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: block;
+            padding: 15px 20px;
+            border-radius: 50px; 
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-login {
+            background-color: #007bff; /* Azul */
+            color: white;
+        }
+        .btn-login:hover {
+            background-color: #0056b3;
+            box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-register {
+            background-color: #28a745; /* Verde */
+            color: white;
+        }
+        .btn-register:hover {
+            background-color: #218838;
+            box-shadow: 0 6px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .alert-box {
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        footer {
+            background-color: #343a40;
+            color: #adb5bd; /* Cinza claro */
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            border-top: 4px solid #007bff; /* Linha azul no topo do footer */
+        }
+        
+        footer strong { color: white; }
+    </style>
+</head>
+<body>
+
+    <main>
+        <div class="hero-card">
+            <span class="logo-icon">&#x1F6B2;</span>
+            
+            <h1>UrbanWheels</h1>
+            <p class="tagline">A tua cidade, o teu ritmo.</p>
+
+            <div th:if="${msgSuccess}" class="alert-box success">
+                <span th:text="${msgSuccess}"></span>
+            </div>
+            <div th:if="${msgError}" class="alert-box error">
+                <span th:text="${msgError}"></span>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/web/users/login" class="btn btn-login">
+                    Login
+                </a>
+
+                <a href="/web/users/clientes/criar" class="btn btn-register">
+                    Criar Nova Conta Cliente
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Desenvolvido por <strong>Gabriel Cordeiro</strong>, <strong>Diogo Marques</strong> & <strong>Filipe Corrêa</strong>.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">&copy; 2025 UrbanWheels Project</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* Basic styling for nice-select */
+.nice-select {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+}

@@ -1,0 +1,25 @@
+COMANDOS:
+npm start
+-------------------
+POST http://localhost:4000/api/register
+Content-Type: application/json
+
+{
+    "nome": "Test User",
+    "email": "test@example.com",
+    "password": "password123",
+    "nif": "123456789",
+    "nic": "987654321",
+    "sexo": "masculino",
+    "telemovel": "912345678",
+    "dataNascimento": "1990-01-01",
+    "morada": "Test Address"
+}
+-------------------
+POST http://localhost:4000/api/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123"
+}

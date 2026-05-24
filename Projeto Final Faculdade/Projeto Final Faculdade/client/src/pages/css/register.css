@@ -1,0 +1,81 @@
+/** ADD YOUR AWESOME CODES HERE **/
+
+/* Login container styling */
+.register-container {
+    display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ height: 140vh; /* Full viewport height */
+ width: 100vw;  /* Full viewport width */
+ background: white;
+ }
+ 
+ /* Heading style */
+ .register-container h2 {
+     margin-bottom: 20px;
+     font-size: 24px;
+     color: #007bff;
+     font-size: 40px;
+     font-weight: bold;
+ }
+
+ .register-form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    width: 150px; /* Adjust label width */
+    font-weight: bold;
+}
+ 
+ .register-link{
+     color: #007bff !important;
+     margin: 10px 0;
+     font-weight: bold;
+     text-decoration: none;
+     
+ }
+ .register-link:hover {
+     color: #0056b3 !important;
+ }
+ 
+ /* Input field styling */
+ .input-box {
+     width: 1000px; /* Adjust width for responsiveness */
+     padding: 10px;
+     margin: 10px 0;
+     border: 1px solid #ccc;
+     border-radius: 5px;
+ }
+ 
+ /* Login button styling */
+ .register-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin: 10px 0;
+    width: 800px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+ .button-container {
+    display: flex;
+    justify-content: center;
+    margin:20px;
+    margin-bottom: 5px;
+}
+ /* Hover effect for button */
+ .register-btn:hover {
+    background-color: #0056b3;
+ }
+
+ .server-message-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}

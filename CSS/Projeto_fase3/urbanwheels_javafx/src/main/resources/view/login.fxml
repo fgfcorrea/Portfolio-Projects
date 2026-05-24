@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="pt.ul.fc.di.css.javafx.controller.LoginController"
+           styleClass="root-container" stylesheets="@../css/login.css">
+    
+    <VBox styleClass="container" spacing="20" alignment="CENTER">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+        
+        <!-- Título -->
+        <Label text="Login" styleClass="title"/>
+        
+        <!-- Mensagem de erro geral -->
+        <VBox fx:id="errorAlert" styleClass="error-alert" visible="false" managed="false">
+            <Label fx:id="lblErrorMessage" wrapText="true"/>
+        </VBox>
+        
+        <!-- Formulário -->
+        <VBox spacing="15" styleClass="form-container">
+            
+            <!-- Campo Email -->
+            <VBox spacing="5">
+                <Label text="Email:" styleClass="form-label"/>
+                <TextField fx:id="txtEmail" promptText="seu@email.com" styleClass="form-input"/>
+                <Label fx:id="lblEmailError" styleClass="field-error" visible="false" managed="false" wrapText="true"/>
+            </VBox>
+            
+            <!-- Campo Password -->
+            <VBox spacing="5">
+                <Label text="Password:" styleClass="form-label"/>
+                <PasswordField fx:id="txtPassword" promptText="********" styleClass="form-input"/>
+                <Label fx:id="lblPasswordError" styleClass="field-error" visible="false" managed="false" wrapText="true"/>
+            </VBox>
+            
+            <!-- Botão Entrar -->
+            <Button text="Entrar" onAction="#onLoginClick" styleClass="btn-submit"/>
+        </VBox>
+        
+        <!-- Link voltar -->
+        <Hyperlink text="Voltar ao início" onAction="#onVoltarClick" styleClass="link-voltar"/>
+    </VBox>
+    
+</StackPane>

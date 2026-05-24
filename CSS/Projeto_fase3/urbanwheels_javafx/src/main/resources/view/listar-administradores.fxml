@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="pt.ul.fc.di.css.javafx.controller.ListarAdministradoresController"
+           styleClass="root-container" stylesheets="@../css/listar-administradores.css">
+    
+    <VBox styleClass="container" spacing="30" alignment="CENTER">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+        
+        <!-- Cabeçalho com título e botão -->
+        <HBox styleClass="header-wrapper" alignment="CENTER">
+            <Label text="Administradores" styleClass="main-title"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button text="Clientes" onAction="#irParaClientes" 
+                    styleClass="btn-top-right, btn-cliente-color"/>
+        </HBox>
+        
+        <!-- Tabela de Administradores -->
+        <VBox styleClass="card-panel-table" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tabelaAdministradores" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn text="ID" prefWidth="60"/>
+                    <TableColumn text="Nome" prefWidth="200"/>
+                    <TableColumn text="Email" prefWidth="250"/>
+                    <TableColumn text="Manutenções" prefWidth="120"/>
+                    <TableColumn text="Ações" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+        
+        <!-- Botão Voltar -->
+        <HBox alignment="CENTER">
+            <Button text="← Voltar ao Painel" onAction="#voltarAoPainel" 
+                    styleClass="btn-voltar"/>
+        </HBox>
+    </VBox>
+    
+</StackPane>

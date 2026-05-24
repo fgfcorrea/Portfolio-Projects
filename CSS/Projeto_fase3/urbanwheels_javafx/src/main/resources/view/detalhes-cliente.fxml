@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="pt.ul.fc.di.css.javafx.controller.DetalhesClienteController"
+           styleClass="root-container"
+           stylesheets="@../css/detalhes-cliente.css">
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <VBox styleClass="container" VBox.vgrow="ALWAYS">
+        <BorderPane VBox.vgrow="ALWAYS">
+
+            <!-- SIDEBAR -->
+            <left>
+                <VBox fx:id="sidebar" styleClass="sidebar" spacing="15">
+                    <padding>
+                        <Insets top="30" left="20" right="20" bottom="20"/>
+                    </padding>
+
+                    <Label text="Menu Cliente" styleClass="sidebar-title"/>
+
+                    <Button fx:id="btnFinalizarViagem"
+                            text="⚠️ Finalizar Viagem"
+                            onAction="#abrirModalFinalizarViagem"
+                            styleClass="menu-btn, btn-action-finish"
+                            visible="false" managed="false"/>
+
+                    <Button fx:id="btnVerEstacoes"
+                            text="🚲 Ver Estações"
+                            onAction="#abrirModalEstacoes"
+                            styleClass="menu-btn, btn-action-stations"/>
+
+                    <Button fx:id="btnLevantarReserva"
+                            text="📦 Levantar Reserva"
+                            onAction="#abrirModalLevantarReserva"
+                            styleClass="menu-btn, btn-action-levantar"
+                            visible="false" managed="false"/>
+
+                    <Button fx:id="btnCancelarReserva"
+                            text="❌ Cancelar Reserva"
+                            onAction="#abrirModalCancelarReserva"
+                            styleClass="menu-btn, btn-action-cancelar"
+                            visible="false" managed="false"/>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <Button text="Logout"
+                            onAction="#onLogout"
+                            styleClass="menu-btn, btn-logout"/>
+                </VBox>
+            </left>
+
+            <!-- MAIN CONTENT -->
+            <center>
+                <VBox styleClass="main-content" spacing="30" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="40" right="40" bottom="40" left="40"/>
+                    </padding>
+
+                    <Label fx:id="lblTitulo"
+                           text="Ficha de Cliente"
+                           styleClass="main-title"/>
+
+                    <!-- CLIENT INFO CARD -->
+                    <VBox styleClass="card-panel">
+                        <GridPane hgap="40" vgap="20">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="33"/>
+                            </columnConstraints>
+
+                            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="ID CLIENTE" styleClass="info-label"/>
+                                <Label fx:id="lblId" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="NOME" styleClass="info-label"/>
+                                <Label fx:id="lblNome" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label text="SUBSCRIÇÃO" styleClass="info-label"/>
+                                <Label fx:id="lblSubscricao" text="--" styleClass="badge-subscricao"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="EMAIL" styleClass="info-label"/>
+                                <Label fx:id="lblEmail" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label text="VIAGENS TOTAIS" styleClass="info-label"/>
+                                <Label fx:id="lblViagens" text="0" styleClass="info-value"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- ESTATION + WEATHER INFO PANEL -->
+                    <VBox fx:id="estacaoInfoBox"
+                          spacing="8"
+                          visible="false"
+                          managed="false"
+                          styleClass="card-panel">
+
+                        <Label fx:id="lblEstacaoNome"
+                               text="📍 Estação"
+                               styleClass="info-value"/>
+
+                        <HBox spacing="20">
+                            <Label fx:id="lblWeatherCond"
+                                   text="☁️ --"
+                                   styleClass="info-value"/>
+
+                            <Label fx:id="lblWeatherTemp"
+                                   text="🌡 -- °C"
+                                   styleClass="info-value"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- BICICLETAS DISPONÍVEIS -->
+                    <Label text="Bicicletas Disponíveis" styleClass="section-title"/>
+                    <VBox styleClass="card-panel-table" VBox.vgrow="ALWAYS" minHeight="300" maxHeight="400">
+                        <TableView fx:id="tabelaBicicletas"
+                                   styleClass="modern-table"
+                                   VBox.vgrow="ALWAYS">
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+                        </TableView>
+                    </VBox>
+
+                    <!-- HISTÓRICO DE VIAGENS -->
+                    <Label text="Histórico de Viagens" styleClass="section-title"/>
+                    <VBox styleClass="card-panel-table" spacing="5">
+                        <Button fx:id="btnToggleHistorico"
+                                text="Mostrar Histórico"
+                                onAction="#toggleHistorico"
+                                styleClass="toggle-btn"/>
+
+                        <VBox fx:id="historicoContainer"
+                              visible="false"
+                              managed="false"
+                              maxHeight="300" minHeight="200">
+                            <TableView fx:id="tabelaViagens"
+                                       styleClass="modern-table"
+                                       VBox.vgrow="ALWAYS">
+                                <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                                </columnResizePolicy>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </center>
+        </BorderPane>
+    </VBox>
+
+    <!-- ===================== MODALS ===================== -->
+
+    <!-- MODAL ESTAÇÕES -->
+    <StackPane fx:id="modalEstacoes" styleClass="modal-overlay" visible="false" managed="false">
+        <VBox styleClass="modal-content" spacing="20">
+            <Label text="🚲 Iniciar Viagem" styleClass="modal-header"/>
+
+            <VBox spacing="15">
+                <Label text="Qual a estação de origem?" styleClass="modal-label"/>
+                <ComboBox fx:id="comboEstacaoOrigem"
+                          styleClass="modal-combo"
+                          promptText="Selecione uma estação"/>
+            </VBox>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="Confirmar"
+                        onAction="#confirmarEstacaoOrigem"
+                        styleClass="modal-btn, btn-confirmar"/>
+                <Button text="Cancelar"
+                        onAction="#fecharModalEstacoes"
+                        styleClass="modal-btn, btn-cancelar"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+
+    <!-- MODAL FINALIZAR -->
+    <StackPane fx:id="modalFinalizar" styleClass="modal-overlay" visible="false" managed="false">
+        <VBox styleClass="modal-content" spacing="20">
+            <Label text="⚠️ Finalizar Viagem" styleClass="modal-header"/>
+
+            <VBox spacing="15">
+                <Label text="Qual a estação de destino?" styleClass="modal-label"/>
+                <ComboBox fx:id="comboEstacaoDestino"
+                          styleClass="modal-combo"
+                          promptText="Selecione uma estação"/>
+            </VBox>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="Confirmar"
+                        onAction="#confirmarEstacaoDestino"
+                        styleClass="modal-btn, btn-confirmar"/>
+                <Button text="Cancelar"
+                        onAction="#fecharModalFinalizar"
+                        styleClass="modal-btn, btn-cancelar"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+
+    <!-- MODAL LEVANTAR RESERVA -->
+    <StackPane fx:id="modalLevantarReserva" styleClass="modal-overlay" visible="false" managed="false">
+        <VBox styleClass="modal-content" spacing="20">
+            <Label text="📦 Levantar Reserva" styleClass="modal-header"/>
+            <Label text="Deseja confirmar o levantamento da reserva?"
+                   styleClass="modal-text"
+                   wrapText="true"/>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="Confirmar"
+                        onAction="#confirmarLevantarReserva"
+                        styleClass="modal-btn, btn-confirmar"/>
+                <Button text="Cancelar"
+                        onAction="#fecharModalLevantarReserva"
+                        styleClass="modal-btn, btn-cancelar"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+
+    <!-- MODAL CANCELAR RESERVA -->
+    <StackPane fx:id="modalCancelarReserva" styleClass="modal-overlay" visible="false" managed="false">
+        <VBox styleClass="modal-content" spacing="20">
+            <Label text="❌ Cancelar Reserva" styleClass="modal-header"/>
+            <Label text="Tem certeza que deseja cancelar a reserva?"
+                   styleClass="modal-text"
+                   wrapText="true"/>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="Confirmar"
+                        onAction="#confirmarCancelarReserva"
+                        styleClass="modal-btn, btn-confirmar-delete"/>
+                <Button text="Cancelar"
+                        onAction="#fecharModalCancelarReserva"
+                        styleClass="modal-btn, btn-cancelar"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+
+</StackPane>

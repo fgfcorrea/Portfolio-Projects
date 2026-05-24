@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="pt.ul.fc.di.css.javafx.controller.VerEstacoesController"
+           styleClass="root-container" stylesheets="@../css/ver-estacoes.css">
+    
+    <VBox styleClass="container" VBox.vgrow="ALWAYS">
+        <BorderPane VBox.vgrow="ALWAYS">
+            <left>
+                <VBox styleClass="sidebar" spacing="15">
+                    <padding>
+                        <Insets top="30" left="20" right="20" bottom="20"/>
+                    </padding>
+                    
+                    <Label text="Navegação" styleClass="sidebar-title"/>
+                    
+                    <Button text="← Voltar ao Painel" onAction="#voltarAoPainel" 
+                            styleClass="menu-btn, btn-meu-painel"/>
+                </VBox>
+            </left>
+            
+            <center>
+                <VBox styleClass="main-content" spacing="30" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="40" right="40" bottom="40" left="40"/>
+                    </padding>
+                    
+                    <Label text="🚉 Gestão de Estações" styleClass="main-title"/>
+                    
+                    <!-- Tabela de Estações -->
+                    <VBox styleClass="card-panel" VBox.vgrow="ALWAYS">
+                        <Label text="Lista de Estações" styleClass="section-title"/>
+                        
+                        <TableView fx:id="tabelaEstacoes" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </center>
+        </BorderPane>
+    </VBox>
+    
+    <!-- MODAL DETALHES DA ESTAÇÃO -->
+    <StackPane fx:id="modalDetalhes" styleClass="modal-overlay" visible="false" managed="false">
+        <VBox styleClass="modal-content" spacing="20" maxWidth="600">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label fx:id="lblModalTitulo" text="Detalhes da Estação" 
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            </HBox>
+            
+            <Separator/>
+            
+            <GridPane hgap="20" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+                
+                <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" 
+                       style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblDetalhesId" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                
+                <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="1" 
+                       style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblDetalhesNome" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                
+                <Label text="Latitude:" GridPane.columnIndex="0" GridPane.rowIndex="2" 
+                       style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblDetalhesLatitude" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                
+                <Label text="Longitude:" GridPane.columnIndex="0" GridPane.rowIndex="3" 
+                       style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblDetalhesLongitude" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                
+                <Label text="Capacidade:" GridPane.columnIndex="0" GridPane.rowIndex="4" 
+                       style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblDetalhesCapacidade" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                
+                <Label text="Bicicletas:" GridPane.columnIndex="0" GridPane.rowIndex="5" 
+                       style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblDetalhesBicicletas" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            </GridPane>
+            
+            <Separator/>
+            
+            <!-- Lista de Bicicletas na Estação -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="Bicicletas Disponíveis na Estação" 
+                       style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <TableView fx:id="tabelaBicicletasEstacao" prefHeight="200">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Fechar" onAction="#fecharModalDetalhes" 
+                        styleClass="btn-secondary" prefWidth="150"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</StackPane>

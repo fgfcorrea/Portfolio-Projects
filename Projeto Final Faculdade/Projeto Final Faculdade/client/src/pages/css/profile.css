@@ -1,0 +1,307 @@
+.profile-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .profile-container h2 {
+    margin-bottom: 30px;
+    color: #007bff;
+    font-size: 28px;
+    text-align: center;
+  }
+  
+  .profile-details {
+    margin-bottom: 30px;
+  }
+  
+  .detail-row {
+    display: flex;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .label {
+    width: 150px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .value {
+    flex: 1;
+    color: #555;
+  }
+  
+  .profile-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .delete-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .delete-button:hover {
+    background-color: #c82333;
+  }
+  
+  .confirmation-dialog {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .confirmation-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 10px;
+  }
+  
+  .confirm-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .cancel-button {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .error {
+    color: #dc3545;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* Add these styles to your existing profile.css file */
+
+/* Tab Navigation */
+.profile-tabs {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+  background-color: #f5f5f5;
+}
+
+.tab-button.active {
+  color: #d33b33;
+  border-bottom: 3px solid #d33b33;
+  font-weight: bold;
+}
+
+/* Role Badges */
+.role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.role-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: white;
+}
+
+.role-badge.user {
+  background-color: #6c757d;
+}
+
+.role-badge.donor {
+  background-color: #28a745;
+}
+
+.role-badge.organizer {
+  background-color: #007bff;
+}
+
+.role-badge.employee {
+  background-color: #fd7e14;
+}
+
+.role-badge.admin {
+  background-color: #dc3545;
+}
+
+/* Donations Section */
+.donations-container, .events-container {
+  padding: 15px;
+}
+
+.donations-container h3, .events-container h3 {
+  margin-bottom: 20px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.no-items {
+  text-align: center;
+  padding: 30px;
+  background-color: #f8f8f8;
+  border-radius: 5px;
+}
+
+.action-button {
+  background-color: #d33b33;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.donation-card, .event-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.donation-header, .event-header {
+  background-color: #f5f5f5;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.donation-header h4, .event-header h4 {
+  margin: 0;
+  color: #333;
+}
+
+.donation-date {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.event-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: white;
+}
+
+.event-status.active {
+  background-color: #28a745;
+}
+
+.event-status.completed {
+  background-color: #007bff;
+}
+
+.event-status.expired {
+  background-color: #6c757d;
+}
+
+.donation-content, .event-content {
+  padding: 15px;
+}
+
+.donated-items h5, .event-progress h5 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.donated-items ul {
+  padding-left: 20px;
+}
+
+.donated-items li {
+  margin-bottom: 5px;
+}
+
+.view-charity-button, .view-event-button, .edit-event-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.view-charity-button, .view-event-button {
+  background-color: #f0f0f0;
+  color: #333;
+  margin-right: 10px;
+}
+
+.edit-event-button {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Progress bar in events */
+.equipment-progress {
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 5px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #28a745;
+  border-radius: 4px;
+}
+
+.event-actions {
+  display: flex;
+  margin-top: 15px;
+}
+
+.create-event-button {
+  background-color: #d33b33;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}

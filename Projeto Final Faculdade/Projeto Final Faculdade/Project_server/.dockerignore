@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.env
+.env.test
+.env.local
+coverage
+.nyc_output
+.git
+.gitignore
+README.md
+.env.example
+Dockerfile
+.dockerignore
+tests
+*.test.js

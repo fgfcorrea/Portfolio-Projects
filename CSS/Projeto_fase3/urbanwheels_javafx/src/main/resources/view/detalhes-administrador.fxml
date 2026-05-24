@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="pt.ul.fc.di.css.javafx.controller.DetalhesAdministradorController"
+           styleClass="root-container" stylesheets="@../css/detalhes-administrador.css">
+    
+    <!-- CONTEÚDO PRINCIPAL -->
+    <VBox styleClass="container" VBox.vgrow="ALWAYS">
+        <BorderPane VBox.vgrow="ALWAYS">
+            <left>
+                <VBox fx:id="sidebar" styleClass="sidebar" spacing="15">
+                    <padding>
+                        <Insets top="30" left="20" right="20" bottom="20"/>
+                    </padding>
+                    
+                    <Label text="Menu Administrador" styleClass="sidebar-title"/>
+                    
+                    <Button text="🚲 Ver Estações" onAction="#abrirVerEstacoes" 
+                            styleClass="menu-btn, btn-action-stations"/>
+                    
+                    <Button text="👥 Listar Clientes" onAction="#abrirListarClientes" 
+                            styleClass="menu-btn, btn-action-list"/>
+                    
+                    <Button text="🔧 Listar Administradores" onAction="#abrirListarAdministradores" 
+                            styleClass="menu-btn, btn-action-list"/>
+                    
+                    <Region VBox.vgrow="ALWAYS"/>
+                    
+                    <Button text="Logout" onAction="#onLogout" styleClass="menu-btn, btn-logout"/>
+                </VBox>
+            </left>
+            
+            <center>
+                <VBox styleClass="main-content" spacing="30" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="40" right="40" bottom="40" left="40"/>
+                    </padding>
+                    
+                    <Label text="Ficha de Administrador" styleClass="main-title"/>
+                    
+                    <VBox styleClass="card-panel">
+                        <GridPane hgap="40" vgap="20">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="25"/>
+                                <ColumnConstraints percentWidth="25"/>
+                                <ColumnConstraints percentWidth="25"/>
+                                <ColumnConstraints percentWidth="25"/>
+                            </columnConstraints>
+
+                            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="ID" styleClass="info-label"/>
+                                <Label fx:id="lblId" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="NOME" styleClass="info-label"/>
+                                <Label fx:id="lblNome" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label text="EMAIL" styleClass="info-label"/>
+                                <Label fx:id="lblEmail" text="--" styleClass="info-value"/>
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                <Label text="TIPO" styleClass="info-label"/>
+                                <Label fx:id="lblTipo" text="--" styleClass="badge-admin"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                    
+                    <Label text="Histórico de Manutenções" styleClass="section-title"/>
+                    
+                    <VBox styleClass="card-panel-table" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="tabelaManutencoes" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+                            <columns>
+                                <TableColumn text="ID" prefWidth="60"/>
+                                <TableColumn text="Bicicleta" prefWidth="100"/>
+                                <TableColumn text="Descrição" prefWidth="200"/>
+                                <TableColumn text="Custo (€)" prefWidth="100"/>
+                                <TableColumn text="Início" prefWidth="150"/>
+                                <TableColumn text="Estado" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </center>
+        </BorderPane>
+    </VBox>
+    
+</StackPane>
